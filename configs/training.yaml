@@ -1,0 +1,50 @@
+# Training Configuration
+
+# Training hyperparameters
+batch_size: 64
+num_epochs: 100
+learning_rate: 0.001
+weight_decay: 0.0001
+
+# Optimizer
+optimizer:
+  type: "adam"          # adam, adamw, sgd
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1.0e-8
+
+# Learning rate scheduler
+scheduler:
+  type: "reduce_on_plateau"  # reduce_on_plateau, cosine, step
+  factor: 0.5                # Reduction factor
+  patience: 10               # Epochs to wait before reducing LR
+  min_lr: 1.0e-6            # Minimum learning rate
+
+# Loss function
+loss:
+  weight_tc: 1.0       # Weight for critical temperature loss
+  weight_pc: 1.0       # Weight for critical pressure loss
+  weight_vp: 1.0       # Weight for vapor pressure loss
+
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 20         # Epochs to wait before stopping
+  min_delta: 0.0001    # Minimum change to qualify as improvement
+
+# Device and reproducibility
+device: "cuda"         # cuda, cpu, mps
+seed: 42              # Random seed for reproducibility
+
+# Logging
+logging:
+  log_interval: 10     # Log every N batches
+  log_dir: "logs"
+  save_interval: 5     # Save checkpoint every N epochs
+
+# Checkpointing
+checkpoint:
+  save_best_only: true
+  save_last: true
+  monitor: "val_loss"  # Metric to monitor for best model
+  mode: "min"          # min or max

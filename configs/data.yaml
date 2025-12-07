@@ -1,0 +1,44 @@
+# Data Configuration
+
+# Data paths
+paths:
+  vapor_pressure: "data/vapor_pressure.csv"
+  critical_temperature: "data/critical_temperature.csv"
+  critical_pressure: "data/critical_pressure.csv"
+  processed_dir: "data/processed"
+
+# Data splits
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  random_seed: 42
+
+# Data columns
+columns:
+  vapor_pressure:
+    smiles: "smiles"
+    temperature: "temperature"
+    vapor_pressure: "vapor_pressure"
+  critical_temperature:
+    smiles: "smiles"
+    critical_temperature: "critical_temperature"
+  critical_pressure:
+    smiles: "smiles"
+    critical_pressure: "critical_pressure"
+
+# Data preprocessing
+preprocessing:
+  canonicalize_smiles: true
+  remove_duplicates: true
+  remove_invalid_smiles: true
+  log_statistics: true
+
+# DataLoader settings
+dataloader:
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: false
+  shuffle_train: true
+  shuffle_val: false
+  shuffle_test: false

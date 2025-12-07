@@ -1,0 +1,28 @@
+# Model Architecture Configuration
+
+# Input dimensions
+atom_dim: 31  # Atom feature dimension
+bond_dim: 12  # Bond feature dimension
+
+# GNN Encoder
+encoder:
+  hidden_dim: 256      # Hidden layer dimension
+  num_layers: 4        # Number of GNN layers
+  gnn_type: "gin"      # GNN layer type: gin, gat, gcn
+  dropout: 0.1         # Dropout rate
+  pooling: "sum"       # Graph pooling: sum, mean, max
+
+# Output Heads
+wagner_head:
+  hidden_dim: 128      # MLP hidden dimension for Wagner parameter prediction
+
+tc_head:
+  hidden_dim: 128      # MLP hidden dimension for Tc prediction
+  tc_min: 100.0        # Minimum critical temperature (K)
+
+pc_head:
+  hidden_dim: 128      # MLP hidden dimension for ln(Pc) prediction
+
+# Wagner Equation
+wagner:
+  eps: 1.0e-6          # Numerical stability epsilon
